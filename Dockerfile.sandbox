@@ -1,0 +1,39 @@
+# ============================================================================
+# Dockerfile.sandbox — Ephemeral Code Execution Container
+# ============================================================================
+# This image is used by the Docker MCP Server to execute generated Python code
+# in a secure, isolated environment. It is NOT the application container.
+#
+# Security constraints applied at runtime (not baked in):
+#   --network=none              No network access
+#   --read-only                 Read-only root filesystem
+#   --memory=256m               Memory cap
+#   --cpus=0.5                  CPU cap
+#   --cap-drop=ALL              Drop all Linux capabilities
+#   --security-opt=no-new-privileges
+# ============================================================================
+
+FROM python:3.12-slim
+
+# Create non-root user for execution
+RUN groupadd --gid 1001 appuser && \
+    useradd --uid 1001 --gid 1001 --create-home appuser
+
+# Pre-install common safe packages to reduce pip install frequency
+RUN pip install --no-cache-dir \
+    requests==2.32.3 \
+    pydantic==2.11.3 \
+    httpx==0.28.1 \
+    fastapi==0.115.12 \
+    uvicorn==0.34.3 \
+    flask==3.1.1
+
+# Create writable workspace directory
+RUN mkdir -p /workspace && chown appuser:appuser /workspace
+
+# Switch to non-root user
+USER appuser
+WORKDIR /workspace
+
+# Default entrypoint: execute a Python file passed as argument
+ENTRYPOINT ["python", "-u"]

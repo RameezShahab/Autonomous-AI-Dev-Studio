@@ -1,0 +1,25 @@
+# ============================================================================
+# Autonomous AI Dev Studio — Dependencies
+# ============================================================================
+
+# --- Core Agent Infrastructure ---
+google-antigravity            # Antigravity Python SDK (agent harness, sessions)
+openai>=1.0.0                 # OpenAI SDK for DeepSeek API
+
+# --- API Layer ---
+fastapi                       # Async API framework
+uvicorn[standard]             # ASGI server
+
+# --- Data & Config ---
+pydantic>=2.0                 # Strict runtime validation, state models
+pyyaml                        # Zero-trust prompt configuration
+python-dotenv                 # Environment variable management
+
+# --- MCP & Tools ---
+mcp                           # Model Context Protocol SDK
+httpx                         # Async HTTP client
+docker                        # Docker SDK for Python (real container execution)
+
+# --- Testing ---
+pytest                        # Test framework
+pytest-asyncio                # Async test support
